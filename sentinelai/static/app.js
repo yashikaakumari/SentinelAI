@@ -68,7 +68,7 @@ async function run(button, action) {
 async function loadHistory() {
   const scans = await (await request("/api/scans")).json();
   const items = scans.map((scan) => {
-    const label = `${scan.grade}  ${scan.name} (${scan.finding_count} findings)`;
+    const label = `${scan.grade}  ${scan.name} (findings: ${scan.finding_count})`;
     const button = element("button", label, "link");
     button.type = "button";
     button.addEventListener("click", () => run(button, () => openScan(scan.id)));
@@ -94,7 +94,7 @@ function showScan(scan) {
   $("grade").textContent = scan.grade;
   $("scan-name").textContent = scan.name;
   $("scan-summary").textContent =
-    `Score ${scan.score}/100. ${scan.findings.length} findings in ${scan.files_scanned} files.`;
+    `Score ${scan.score}/100. Findings: ${scan.findings.length}. Files scanned: ${scan.files_scanned}.`;
   const badges = ["CRITICAL", "HIGH", "MEDIUM", "LOW"].map((level) => {
     const count = scan.findings.filter((f) => f.severity === level).length;
     return element("span", `${level} ${count}`, `badge ${level}`);
