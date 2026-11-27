@@ -1,1 +1,112 @@
-<!doctype html><title>SentinelAI</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SentinelAI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SentinelAI</h1>
+      <p>Application security copilot</p>
+    </div>
+    <span id="mode" class="pill">Connecting</span>
+  </header>
+
+  <p id="message" role="status" hidden></p>
+
+  <main>
+    <aside>
+      <section id="auth" hidden>
+        <h2>API key</h2>
+        <form id="key-form">
+          <input id="api-key" type="password" autocomplete="off" aria-label="API key" required>
+          <button type="submit">Use key</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Scan code</h2>
+        <form id="code-form">
+          <label for="filename">File name</label>
+          <input id="filename" value="app.py" maxlength="200" required>
+          <label for="code">Code</label>
+          <textarea id="code" rows="10" spellcheck="false" required
+                    placeholder="Paste Python or JavaScript here"></textarea>
+          <button type="submit">Scan code</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Scan a project</h2>
+        <form id="upload-form">
+          <label for="file">Zip file or single source file (10 MB max)</label>
+          <input id="file" type="file" required>
+          <button type="submit">Upload and scan</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>History</h2>
+        <ul id="history"></ul>
+      </section>
+    </aside>
+
+    <div id="results">
+      <section id="empty">
+        <h2>No scan open</h2>
+        <p>Paste code, upload a project or open a scan from the history.</p>
+      </section>
+
+      <div id="scan" hidden>
+        <section>
+          <div class="summary">
+            <div id="grade" class="grade"></div>
+            <div>
+              <h2 id="scan-name"></h2>
+              <p id="scan-summary"></p>
+              <div id="counts" class="counts"></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" data-report="md">Markdown report</button>
+            <button type="button" data-report="sarif">SARIF report</button>
+            <button type="button" data-report="json">JSON report</button>
+            <button type="button" id="delete" class="danger">Delete scan</button>
+          </div>
+          <ul id="warnings"></ul>
+        </section>
+
+        <section>
+          <h2>Ask the copilot</h2>
+          <form id="ask-form" class="row">
+            <input id="question" maxlength="500" required aria-label="Question"
+                   placeholder="What should I fix first?">
+            <button type="submit">Ask</button>
+          </form>
+          <pre id="answer" hidden></pre>
+        </section>
+
+        <section>
+          <div class="row spread">
+            <h2>Findings</h2>
+            <select id="filter" aria-label="Filter by severity">
+              <option value="">All severities</option>
+              <option>CRITICAL</option>
+              <option>HIGH</option>
+              <option>MEDIUM</option>
+              <option>LOW</option>
+            </select>
+          </div>
+          <div id="findings"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
