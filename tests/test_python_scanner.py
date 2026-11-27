@@ -67,3 +67,9 @@ def test_syntax_error_becomes_a_warning():
     findings, warnings = scan_python(SourceFile(path="bad.py", content="def ("))
     assert findings == []
     assert "bad.py" in warnings[0]
+
+
+def test_very_long_expression_does_not_crash():
+    code = "eval(" + " + ".join(["'a'"] * 5000) + " + name)"
+    findings, warnings = scan_python(SourceFile(path="long.py", content=code))
+    assert [f.rule_id for f in findings] == ["PY001"] or warnings

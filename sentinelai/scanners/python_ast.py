@@ -37,13 +37,18 @@ def dotted_name(node: ast.AST, imports: dict[str, str]) -> str:
 
 
 def is_constant(node: ast.AST) -> bool:
-    if isinstance(node, ast.Constant):
-        return True
-    if isinstance(node, ast.BinOp):
-        return is_constant(node.left) and is_constant(node.right)
-    if isinstance(node, (ast.List, ast.Tuple)):
-        return all(is_constant(item) for item in node.elts)
-    return False
+    """True when an expression uses only literal values. Written as a loop, not recursion,
+    so that a very long expression cannot crash the scan."""
+    pending = [node]
+    while pending:
+        current = pending.pop()
+        if isinstance(current, ast.BinOp):
+            pending += [current.left, current.right]
+        elif isinstance(current, (ast.List, ast.Tuple)):
+            pending += current.elts
+        elif not isinstance(current, ast.Constant):
+            return False
+    return True
 
 
 def is_built_string(node: ast.AST) -> bool:
